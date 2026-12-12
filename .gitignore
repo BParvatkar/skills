@@ -1,2 +1,10 @@
 .DS_Store
 .pipeline/
+
+# Python (skill eval harnesses)
+.venv/
+__pycache__/
+*.pyc
+
+# Eval sandboxes: throwaway files created during test runs
+skills/*/evals/sandbox/
