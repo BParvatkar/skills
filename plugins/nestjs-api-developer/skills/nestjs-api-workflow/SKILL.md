@@ -95,17 +95,21 @@ never the full artifact. Tell the user the file path and ask them to open it.
      `package.json` containing `@nestjs/core`
    - If not found, ask the user
 3. Create `.pipeline/` in the project root.
-4. **Verify the skill install** by spawning a subagent:
+4. **Verify the skill install** by spawning a subagent. Give it the path of
+   this skill's own folder (Claude Code shows it when the skill loads, as the
+   base directory for this skill), or "unknown" if you don't have it:
 
 ```
-From the project root at <project-root-path>, run the verify script shipped
-with this orchestrator skill. It lives under each IDE skill base’s
-`skills/nestjs-api-workflow/scripts/` directory. Try each path in order until
-one exists; execute the first match:
+Run the verify script shipped with the nestjs-api-workflow skill. Use the
+first of these that exists and run it with bash:
 
-  bash .claude/skills/nestjs-api-workflow/scripts/verify-skills.sh
-  bash .cursor/skills/nestjs-api-workflow/scripts/verify-skills.sh
-  bash .windsurf/skills/nestjs-api-workflow/scripts/verify-skills.sh
+  <this skill's folder>/scripts/verify-skills.sh   (skip if the folder is "unknown")
+  .claude/skills/nestjs-api-workflow/scripts/verify-skills.sh
+  .cursor/skills/nestjs-api-workflow/scripts/verify-skills.sh
+  .windsurf/skills/nestjs-api-workflow/scripts/verify-skills.sh
+  ~/.claude/skills/nestjs-api-workflow/scripts/verify-skills.sh
+
+The relative paths are from the project root at <project-root-path>.
 
 If none of these files exist, return exactly:
   "Error: verify-skills.sh not found. The nestjs-api-workflow skill is not
@@ -117,16 +121,13 @@ Otherwise return only the script output — no explanation.
 **Gate:**
 
 - If the subagent returns `Error: verify-skills.sh not found` → stop and tell
-  the user: "The pipeline skill is missing required files. Please reinstall
-  nestjs-api-workflow and ensure
-  `skills/nestjs-api-workflow/scripts/verify-skills.sh` is present under your
-  `.claude/`, `.cursor/`, or `.windsurf/` skill base."
-- If `BASE: NOT_FOUND` → ask the user: "Could not find `.claude/`, `.cursor/`,
-  or `.windsurf/` in your project root. Where are the pipeline skill files
-  stored?"
+  the user: "The pipeline skill is missing required files. Reinstall the
+  nestjs-api-developer plugin, or copy the skill folders into your
+  `.claude/skills/`, `.cursor/skills/` or `.windsurf/skills/` folder."
 - If any path is `MISSING` → list the missing files for the user and stop.
   Do not proceed with incomplete tooling.
-- If all `EXISTS` → store the resolved BASE path internally and proceed.
+- If all `EXISTS` → store the `BASE` path the script printed internally and
+  proceed. It is the folder that holds every pipeline skill folder.
 
 5. Tell the user: "Pipeline ready. Starting Phase 1 for task <URL/ID>."
 
@@ -134,7 +135,7 @@ Otherwise return only the script output — no explanation.
 
 ### Phase 1: fetch-task
 
-**Skill path**: `<BASE>/skills/fetch-task/SKILL.md`
+**Skill path**: `<BASE>/fetch-task/SKILL.md`
 **Subagent input**: the ClickUp task URL or ID
 **Output path**: `.pipeline/task.md`
 
@@ -165,7 +166,7 @@ Requirement type: <type>. <N> acceptance criteria. Moving to Phase 2."
 
 ### Phase 2: task-breakdown
 
-**Skill path**: `<BASE>/skills/task-breakdown/SKILL.md`
+**Skill path**: `<BASE>/task-breakdown/SKILL.md`
 **Subagent input**: `.pipeline/task.md` + project root path
 **Output path**: `.pipeline/plan.md`
 
@@ -215,7 +216,7 @@ touches. Never proceed to Phase 3 without explicit user approval.
 
 ### Phase 3: code-execution
 
-**Skill path**: `<BASE>/skills/code-execution/SKILL.md`
+**Skill path**: `<BASE>/code-execution/SKILL.md`
 **Subagent input**: `.pipeline/plan.md` + project root path
 **Output path**: `.pipeline/code-result.md`
 
@@ -246,7 +247,7 @@ Status outcomes:
 
 ### Phase 4: test-writer
 
-**Skill path**: `<BASE>/skills/test-writer/SKILL.md`
+**Skill path**: `<BASE>/test-writer/SKILL.md`
 **Subagent input**: `.pipeline/task.md` + `.pipeline/plan.md` +
 `.pipeline/code-result.md` + project root path
 **Output path**: `.pipeline/test-result.md`
@@ -335,8 +336,8 @@ Reading more than needed wastes context. When in doubt, read less.
 
 Never read a file to verify it exists — that loads content into context
 unnecessarily. All existence and path checks go through
-`skills/nestjs-api-workflow/scripts/verify-skills.sh` (under `.claude/`,
-`.cursor/`, or `.windsurf/`). If that script is missing, the pipeline stops.
+`nestjs-api-workflow/scripts/verify-skills.sh`. If that script is missing, the
+pipeline stops.
 
 ### Subagent writes, main agent reads targeted slices
 

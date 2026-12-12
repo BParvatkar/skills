@@ -7,4 +7,4 @@ __pycache__/
 *.pyc
 
 # Eval sandboxes: throwaway files created during test runs
-skills/*/evals/sandbox/
+plugins/*/evals/sandbox/

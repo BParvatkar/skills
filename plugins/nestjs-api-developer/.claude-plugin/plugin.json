@@ -1,0 +1,9 @@
+{
+  "name": "nestjs-api-developer",
+  "description": "A 4-phase pipeline that takes a ClickUp task to working NestJS code and passing E2E tests: fetch task, plan, write code, write and run tests, with human approval gates between phases.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Bhavesh Parvatkar"
+  },
+  "keywords": ["nestjs", "api", "clickup", "pipeline"]
+}

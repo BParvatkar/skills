@@ -1,0 +1,23 @@
+{
+  "name": "bparvatkar",
+  "owner": {
+    "name": "Bhavesh Parvatkar"
+  },
+  "metadata": {
+    "description": "Reusable skills for AI coding agents."
+  },
+  "plugins": [
+    {
+      "name": "nestjs-api-developer",
+      "source": "./plugins/nestjs-api-developer",
+      "description": "A 4-phase pipeline that takes a ClickUp task to working NestJS code and passing E2E tests, with human approval gates between phases.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "shut-up",
+      "source": "./plugins/shut-up",
+      "description": "Silent mode: start a prompt with /shut-up and the agent does the work, then replies with only 'done'.",
+      "version": "1.0.0"
+    }
+  ]
+}

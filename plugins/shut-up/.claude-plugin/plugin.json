@@ -1,0 +1,10 @@
+{
+  "name": "shut-up",
+  "description": "Silent mode: start a prompt with /shut-up and the agent does the work, then replies with only 'done'. It still reports errors and asks when the task is unclear.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Bhavesh Parvatkar"
+  },
+  "license": "MIT",
+  "keywords": ["output", "silent", "concise"]
+}

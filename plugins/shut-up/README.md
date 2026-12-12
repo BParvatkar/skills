@@ -16,20 +16,29 @@ The agent still speaks up when it matters:
 
 ## Install
 
-Copy the skill folder into your project's (or user-level) skills directory:
+**Claude Code (plugin):**
+
+```
+/plugin marketplace add BParvatkar/skills
+/plugin install shut-up@bparvatkar
+```
+
+Installed as a plugin, the command is `/shut-up:shut-up <your task>`.
+
+**Cursor, Windsurf, or Claude Code without plugins:** copy the skill folder into your project's (or user-level) skills directory:
 
 ```bash
 mkdir -p .claude/skills
-cp -R skills/shut-up/shut-up .claude/skills/
+cp -R plugins/shut-up/skills/shut-up .claude/skills/
 ```
 
 Use `.cursor/skills/` or `.windsurf/skills/` for those tools. No dependencies.
 
 ## Evals
 
-The [`evals/`](evals/) folder checks the skill behaves: it runs test prompts through the `claude` CLI and checks the output against regex rules. It's for working on the skill only. Don't copy it into your skills directory.
+The [`evals/`](evals/) folder checks the skill behaves: it runs test prompts through the `claude` CLI and checks the output against regex rules. It's for working on the skill only. Claude never loads it, even though a plugin install copies it.
 
-Requires Python `>=3.14` and [uv](https://docs.astral.sh/uv/). Run the commands from this folder (`skills/shut-up/`).
+Requires Python `>=3.14` and [uv](https://docs.astral.sh/uv/). Run the commands from this folder (`plugins/shut-up/`).
 
 | Path | Role |
 | ---- | ---- |

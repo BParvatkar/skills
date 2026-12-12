@@ -26,7 +26,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-SKILL_MD = ROOT / "shut-up" / "SKILL.md"
+SKILL_MD = ROOT / "skills" / "shut-up" / "SKILL.md"
 CASES_FILE = Path(__file__).parent / "cases.json"
 SNAPSHOTS_DIR = Path(__file__).parent / "snapshots"
 SANDBOX_DIR = Path(__file__).parent / "sandbox"
